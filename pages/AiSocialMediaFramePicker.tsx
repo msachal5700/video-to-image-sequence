@@ -141,7 +141,7 @@ const AiSocialMediaFramePicker = () => {
       </script>
       <SEOHead
         title="AI Social Media Frame Picker — Find the Best Thumbnail Frame in Any Video"
-        description="Free AI thumbnail generator. Upload a video and the AI scores every frame on sharpness, lighting, faces and composition, then picks the best image for YouTube, Instagram, TikTok, LinkedIn and more. Runs entirely in your browser."
+        description="Free AI thumbnail picker: scores every frame on sharpness, lighting, faces and composition, then picks the best. Runs in your browser."
         canonical={CANONICAL}
         keywords="ai thumbnail generator, best frame from video, extract best image from video, ai frame selector, choose best thumbnail, video to thumbnail ai, best screenshot from video, social media thumbnail generator"
         ogTitle="AI Social Media Frame Picker — Best Video Frame, Chosen by AI"
