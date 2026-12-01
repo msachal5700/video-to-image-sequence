@@ -1,4 +1,4 @@
-import React, { useCallback, useState, useId } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useId } from 'react';
 import { UploadCloud, FileVideo, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,47 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedCount, setSelectedCount] = useState(0);
+  // True between the user tapping the zone and the file picker closing
+  // (file chosen, or dialog cancelled and window focus returns). While true
+  // the zone shows visible feedback, so the tap produces a page response:
+  // Clarity counted label taps as "dead clicks" (53% of mobile dead taps,
+  // Dec 1 report) because opening the OS file picker changes nothing in
+  // the DOM. The feedback also tells the user their tap registered.
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerTimeout = useRef<number | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onFocus = () => setPickerOpen(false);
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, []);
+
+  // The input's cancel event (fires when the user closes the file picker
+  // without choosing) is not in React's input prop types, so attach it
+  // directly. Covers Chrome/Edge/Firefox picker-cancel.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const onCancel = () => setPickerOpen(false);
+    el.addEventListener('cancel', onCancel);
+    return () => el.removeEventListener('cancel', onCancel);
+  }, []);
+
+  // Safety net: the picker-open state must never stick. Browsers differ in
+  // what fires when the file dialog closes (Chrome/Edge/Firefox fire the
+  // input's cancel event; some fire window focus on return), and an
+  // automated browser may open no dialog at all — preview verification
+  // 2026-12-01 showed the state stuck until reload when no event fired.
+  // Reverting the label behind a still-open modal dialog is invisible to
+  // the user, so a 120s cap is harmless.
+  useEffect(() => {
+    if (!pickerOpen) return;
+    pickerTimeout.current = window.setTimeout(() => setPickerOpen(false), 120000);
+    return () => {
+      if (pickerTimeout.current) window.clearTimeout(pickerTimeout.current);
+    };
+  }, [pickerOpen]);
   // Unique id so the <label> activates the input natively — no programmatic
   // .click() on a display:none input, which browsers may silently ignore
   // (Clarity showed first-click dead clicks on this zone).
@@ -37,6 +78,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
   }, []);
 
   const handleFileInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setPickerOpen(false);
     if (e.target.files && e.target.files.length > 0) {
       validateAndPassFiles(e.target.files);
     }
@@ -61,7 +103,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
     <div
       className={`border-2 border-dashed rounded-3xl text-center cursor-pointer transition-all duration-300 font-sans my-4 relative
         ${
-          isDragging
+          isDragging || pickerOpen
             ? 'border-cyan-400 bg-cyan-950/30'
             : 'border-gray-700 bg-gray-900 hover:border-gray-600 hover:bg-gray-900/80'
         }`}
@@ -75,12 +117,17 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
         multiple
         accept="video/mp4,video/quicktime,video/webm"
         className="sr-only"
+        ref={inputRef}
         onChange={handleFileInput}
       />
       {/* Label covers the ENTIRE dropzone (including padding area) so every
           click anywhere in the zone opens the file picker — no dead clicks.
           Previously p-12 on the parent div left padding outside the label. */}
-      <label htmlFor={inputId} className="block cursor-pointer p-12">
+      <label
+        htmlFor={inputId}
+        className="block cursor-pointer p-12"
+        onClick={() => setPickerOpen(true)}
+      >
 
       {selectedCount > 1 && (
         <div className="absolute top-4 right-4 bg-cyan-900/80 text-cyan-400 text-xs font-bold px-3 py-1.5 rounded-full border border-cyan-800 pointer-events-none">
@@ -106,7 +153,11 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
               <p className="text-gray-500 text-sm mb-1">
                 {t('dropzone.support')}
               </p>
-              <p className="text-cyan-400 text-xs underline underline-offset-2">{t('dropzone.browse')}</p>
+              <p className="text-cyan-400 text-xs underline underline-offset-2">
+                {pickerOpen
+                  ? t('dropzone.opening', { defaultValue: 'Opening file picker…' })
+                  : t('dropzone.browse')}
+              </p>
             </>
           )}
         </div>
