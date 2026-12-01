@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useId } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useId } from 'react';
 import { UploadCloud, FileVideo, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -18,12 +18,40 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
   // Dec 1 report) because opening the OS file picker changes nothing in
   // the DOM. The feedback also tells the user their tap registered.
   const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerTimeout = useRef<number | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const onFocus = () => setPickerOpen(false);
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
   }, []);
+
+  // The input's cancel event (fires when the user closes the file picker
+  // without choosing) is not in React's input prop types, so attach it
+  // directly. Covers Chrome/Edge/Firefox picker-cancel.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const onCancel = () => setPickerOpen(false);
+    el.addEventListener('cancel', onCancel);
+    return () => el.removeEventListener('cancel', onCancel);
+  }, []);
+
+  // Safety net: the picker-open state must never stick. Browsers differ in
+  // what fires when the file dialog closes (Chrome/Edge/Firefox fire the
+  // input's cancel event; some fire window focus on return), and an
+  // automated browser may open no dialog at all — preview verification
+  // 2026-12-01 showed the state stuck until reload when no event fired.
+  // Reverting the label behind a still-open modal dialog is invisible to
+  // the user, so a 120s cap is harmless.
+  useEffect(() => {
+    if (!pickerOpen) return;
+    pickerTimeout.current = window.setTimeout(() => setPickerOpen(false), 120000);
+    return () => {
+      if (pickerTimeout.current) window.clearTimeout(pickerTimeout.current);
+    };
+  }, [pickerOpen]);
   // Unique id so the <label> activates the input natively — no programmatic
   // .click() on a display:none input, which browsers may silently ignore
   // (Clarity showed first-click dead clicks on this zone).
@@ -89,6 +117,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
         multiple
         accept="video/mp4,video/quicktime,video/webm"
         className="sr-only"
+        ref={inputRef}
         onChange={handleFileInput}
       />
       {/* Label covers the ENTIRE dropzone (including padding area) so every
