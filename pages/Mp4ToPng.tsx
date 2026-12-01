@@ -101,7 +101,7 @@ const Mp4ToPng: React.FC = () => {
       </script>
       <SEOHead
         title="MP4 to PNG Converter — Extract Lossless PNG Frames Free"
-        description="Convert MP4 to PNG frames online for free. Extract lossless, transparent PNG image sequences from MP4 videos in your browser. No server upload, custom FPS, ZIP download. Perfect for VFX, game dev, and ML datasets."
+        description="Convert MP4 to PNG frames free in your browser. Lossless, transparent PNG sequences, custom FPS, ZIP download. No upload."
         canonical="https://www.videotoimagesequence.online/mp4-to-png"
         ogTitle="MP4 to PNG Converter — Extract Lossless PNG Frames Free"
         ogDescription="Convert MP4 to PNG frames online for free. Extract lossless, transparent PNG image sequences from MP4 videos in your browser. No server upload."

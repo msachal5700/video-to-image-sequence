@@ -105,7 +105,7 @@ const VideoToImageSequenceForBlender: React.FC = () => {
       </script>
       <SEOHead
         title="Video to Image Sequence for Blender — PNG Frames Free"
-        description="Convert video to PNG image sequence for Blender free. Extract lossless frames with alpha, custom FPS (24/25/30/60), ZIP download. 100% private, no server upload. Perfect for VFX, compositing, rotoscoping."
+        description="Convert video to PNG image sequences for Blender, free. Lossless frames with alpha, custom FPS, ZIP download. No upload, 100% private."
         canonical="https://www.videotoimagesequence.online/video-to-image-sequence-for-blender"
         ogTitle="Video to Image Sequence for Blender — PNG Frames Free"
         ogDescription="Convert video to Blender-ready PNG sequence. Lossless, alpha, custom FPS, ZIP download. 100% private."

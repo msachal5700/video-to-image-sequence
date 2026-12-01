@@ -95,7 +95,7 @@ const FreeVideoToolsRoundup: React.FC = () => {
     <>
       <SEOHead
         title="9 Free Video Tools Online — No Signup, No Watermark (2026)"
-        description="Nine free video tools that run entirely in your browser: extract frames, convert GIFs, make stop motion, design thumbnails, inspect metadata, extract color palettes, build sprite sheets. No signup, no watermark, no uploads."
+        description="Nine free video tools that run in your browser: extract frames, convert GIFs, make stop motion, design thumbnails and more. No signup."
         canonical={CANONICAL}
         keywords="free video tools online, free online video tools, video tools no signup, no watermark video tools, browser video tools"
         ogTitle="9 Free Video Tools You Can Use Online Right Now"
