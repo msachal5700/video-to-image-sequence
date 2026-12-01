@@ -205,7 +205,7 @@ const ExtractFrameAtTimestamp: React.FC = () => {
       </script>
       <SEOHead
         title="Extract Frame at Exact Timestamp — Free Video Screenshot Tool"
-        description="Extract a specific frame from video at an exact timestamp (HH:MM:SS.mmm) online for free. Millisecond precision frame capture with frame-by-frame navigation. Supports JPG, PNG, and WebP. 100% private, no server upload."
+        description="Extract a frame at an exact timestamp (HH:MM:SS.mmm) free. Millisecond precision, JPG, PNG and WebP. No upload, 100% private."
         canonical="https://www.videotoimagesequence.online/extract-frame-at-timestamp"
         ogTitle="Extract Frame at Exact Timestamp — Free Video Screenshot Tool"
         ogDescription="Capture the exact frame you need from any video with millisecond precision. Free, private, browser-based."

@@ -101,7 +101,7 @@ const MovToPng: React.FC = () => {
       </script>
       <SEOHead
         title="MOV to PNG Converter — Extract Lossless PNG Frames from MOV Free"
-        description="Convert MOV to PNG frames online for free. Extract lossless PNG image sequences from MOV and iPhone videos in your browser. No server upload, custom FPS, ZIP download. Perfect for VFX, game dev, and ML datasets."
+        description="Convert MOV to PNG frames free in your browser. Lossless PNG sequences from MOV and iPhone videos, custom FPS, ZIP. No upload."
         canonical="https://www.videotoimagesequence.online/mov-to-png"
         ogTitle="MOV to PNG Converter — Extract Lossless PNG Frames from MOV Free"
         ogDescription="Convert MOV to PNG frames online for free. Extract lossless PNG image sequences from MOV and iPhone videos in your browser. No server upload."

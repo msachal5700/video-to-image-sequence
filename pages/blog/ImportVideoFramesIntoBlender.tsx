@@ -190,6 +190,7 @@ const ImportVideoFramesIntoBlender: React.FC = () => {
             </h2>
             <ul className="list-disc list-inside space-y-2 text-sm">
               <li><Link to="/video-to-frames" className="text-cyan-400 underline hover:text-cyan-300">Video to Frames</Link> — Extract frames from any video as a JPG/PNG/WebP image sequence — free, in your browser, no upload.</li>
+              <li><Link to="/video-to-image-sequence-for-blender" className="text-cyan-400 underline hover:text-cyan-300">Video to Image Sequence for Blender</Link> — Extract lossless PNG frames with alpha for Blender, at film frame rates — free, in your browser, no upload.</li>
               <li><Link to="/video-to-png" className="text-cyan-400 underline hover:text-cyan-300">Video to PNG</Link> — Extract lossless PNG frames from a video, entirely in your browser.</li>
               <li><Link to="/images-to-video" className="text-cyan-400 underline hover:text-cyan-300">Images to Video</Link> — Turn a folder of still images back into an MP4 video clip.</li>
             </ul>
