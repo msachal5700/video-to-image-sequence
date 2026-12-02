@@ -7,6 +7,7 @@ import {
   MIN_MANUAL_SECONDS, MAX_MANUAL_SECONDS, MIN_MANUAL_MINUTES, MAX_MANUAL_MINUTES,
   clampManualFps, clampManualSeconds, clampManualMinutes, manualToFps,
   MIN_SCENE_SENSITIVITY, MAX_SCENE_SENSITIVITY, MAX_WIDTH_PRESETS,
+  EVEN_COUNT_PRESETS, MIN_EVEN_COUNT, MAX_EVEN_COUNT, clampEvenCount,
 } from '../types';
 import { formatBytes, formatTime } from '../utils/videoProcessor';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +31,9 @@ interface ControlsProps {
   onSettleCaptureChange: (enabled: boolean) => void;
   /** Live scene count during scene-mode detection; null before/after. */
   detectedScenes: number | null;
+  /** "Evenly spaced" frame count (2–100): exactly N frames across the video. */
+  evenCount: number;
+  onEvenCountChange: (count: number) => void;
   outputFormat: OutputFormat;
   onFormatChange: (f: OutputFormat) => void;
   /** Max frame width in px; 0 = original (full resolution). */
@@ -57,6 +61,8 @@ const Controls: React.FC<ControlsProps> = ({
   settleCapture,
   onSettleCaptureChange,
   detectedScenes,
+  evenCount,
+  onEvenCountChange,
   outputFormat,
   onFormatChange,
   maxWidth,
@@ -71,11 +77,13 @@ const Controls: React.FC<ControlsProps> = ({
   // until detection runs, so it keeps its own count.
   const estimatedFrames = cadenceMode === 'scene'
     ? (detectedScenes ?? 0)
-    : cadenceMode === 'interval'
-      ? Math.max(1, Math.floor(videoMetadata.duration / intervalSeconds) + 1)
-      : cadenceMode === 'manual'
-        ? Math.max(1, Math.floor(videoMetadata.duration * manualFps) + 1)
-        : Math.max(1, Math.floor(videoMetadata.duration * selectedFps) + 1);
+    : cadenceMode === 'evenly'
+      ? evenCount
+      : cadenceMode === 'interval'
+        ? Math.max(1, Math.floor(videoMetadata.duration / intervalSeconds) + 1)
+        : cadenceMode === 'manual'
+          ? Math.max(1, Math.floor(videoMetadata.duration * manualFps) + 1)
+          : Math.max(1, Math.floor(videoMetadata.duration * selectedFps) + 1);
   // In scene mode the count is unknown until detection runs; show "Auto".
   const estimatedLabel = cadenceMode === 'scene' && detectedScenes == null
     ? 'Auto'
@@ -124,6 +132,19 @@ const Controls: React.FC<ControlsProps> = ({
     onManualValueChange(raw);
   };
 
+  // Evenly-spaced cadence: local text state for the custom count input so
+  // typing stays smooth; it re-syncs whenever a preset changes the value.
+  const [evenInput, setEvenInput] = useState(String(evenCount));
+  useEffect(() => {
+    setEvenInput(String(evenCount));
+  }, [evenCount]);
+
+  const applyCustomEvenCount = () => {
+    const clamped = clampEvenCount(Number(evenInput));
+    onEvenCountChange(clamped);
+    setEvenInput(String(clamped));
+  };
+
   return (
     <div className="w-full space-y-6 animate-fade-in font-sans">
       {/* Video Info Card */}
@@ -168,13 +189,13 @@ const Controls: React.FC<ControlsProps> = ({
               <label className="block text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">{t('controls.extractionCadence')}</label>
 
               {/* Cadence mode toggle */}
-              <div className="grid grid-cols-4 gap-2 mb-4" role="tablist" aria-label={t('controls.extractionCadence')}>
+              <div className="grid grid-cols-5 gap-2 mb-4" role="tablist" aria-label={t('controls.extractionCadence')}>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={cadenceMode === 'fps'}
                   onClick={() => onCadenceModeChange('fps')}
-                  className={`py-2.5 px-4 rounded-xl font-bold text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
                     cadenceMode === 'fps'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -187,7 +208,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'interval'}
                   onClick={() => onCadenceModeChange('interval')}
-                  className={`py-2.5 px-4 rounded-xl font-bold text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
                     cadenceMode === 'interval'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -200,7 +221,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'manual'}
                   onClick={() => onCadenceModeChange('manual')}
-                  className={`py-2.5 px-4 rounded-xl font-bold text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
                     cadenceMode === 'manual'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -220,6 +241,19 @@ const Controls: React.FC<ControlsProps> = ({
                   }`}
                 >
                   Smart scenes
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={cadenceMode === 'evenly'}
+                  onClick={() => onCadenceModeChange('evenly')}
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
+                    cadenceMode === 'evenly'
+                      ? 'bg-cyan-500 text-gray-950 border-cyan-500'
+                      : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
+                  }`}
+                >
+                  Evenly spaced
                 </button>
               </div>
 
@@ -358,6 +392,47 @@ const Controls: React.FC<ControlsProps> = ({
               </p>
               <p className="text-gray-500 text-xs mt-2 font-mono cursor-default">
                 {t('controls.manualEstimate', { count: estimatedFrames.toLocaleString(), duration: formatTime(videoMetadata.duration) })}
+              </p>
+              </>
+              ) : cadenceMode === 'evenly' ? (
+              <>
+              <label className="block text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">How many frames?</label>
+              <div className="flex flex-wrap gap-2">
+                {EVEN_COUNT_PRESETS.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => onEvenCountChange(n)}
+                    aria-pressed={evenCount === n}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-bold border transition-all disabled:opacity-50 ${
+                      evenCount === n
+                        ? 'bg-cyan-950/40 border-cyan-500 text-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
+                        : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
+                    }`}
+                  >
+                    {n} frames
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center gap-3">
+                <label htmlFor="custom-even-count" className="text-xs font-semibold text-gray-400 uppercase tracking-wider shrink-0">
+                  Custom
+                </label>
+                <input
+                  id="custom-even-count"
+                  type="number"
+                  min={MIN_EVEN_COUNT}
+                  max={MAX_EVEN_COUNT}
+                  value={evenInput}
+                  onChange={(e) => setEvenInput(e.target.value)}
+                  onBlur={applyCustomEvenCount}
+                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+                  className="w-24 bg-gray-950 border border-gray-800 text-white font-mono font-bold rounded-xl py-2.5 px-3 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all disabled:opacity-50"
+                />
+                <span className="text-xs text-gray-500">frames ({MIN_EVEN_COUNT}–{MAX_EVEN_COUNT})</span>
+              </div>
+              <p className="text-gray-500 text-[11px] mt-3 font-medium">
+                Extracts exactly {evenCount} frames spread evenly from the first frame to the last — ideal for storyboards, contact sheets, and quick video overviews. No maths needed: pick how many frames you want, whatever the video length.
               </p>
               </>
               ) : (

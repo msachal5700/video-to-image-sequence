@@ -40,6 +40,10 @@ const faqs = [
     a: 'Match the rate to the job: 1 fps for thumbnails, storyboards, and contact sheets; 2\u20135 fps for evenly spaced AI training samples; 12\u201324 fps for smooth animation reference; full native fps only when you need literally every frame, since file counts grow fast. Start low — you can always re-run at a higher rate.'
   },
   {
+    q: 'Can I extract a fixed number of frames spread across the whole video?',
+    a: 'Yes — switch to the "Evenly spaced" tab and pick how many frames you want (2–100, 12 by default). The tool spreads them evenly from the first frame to the last, so a 10-minute lecture and a 30-second clip both give you exactly that many frames. It is the fastest way to make a storyboard or contact sheet, or to get a quick overview of a long video without doing any duration maths.'
+  },
+  {
     q: 'Does converting video to frames reduce image quality?',
     a: 'Extraction itself is lossless — each frame is captured exactly as the video decoder renders it. Quality only changes if you choose a lossy output format: JPG applies compression (adjustable), while PNG preserves every pixel. For maximum fidelity, extract as PNG.'
   },
