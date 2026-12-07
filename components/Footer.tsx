@@ -132,6 +132,8 @@ const Footer = () => {
           <img
             src="https://twelve.tools/badge0-white.svg"
             alt="Featured on Twelve Tools"
+            width="200"
+            height="54"
             loading="lazy"
             style={{ display: 'block', height: '40px', width: 'auto', border: 0 }}
           />
