@@ -29,8 +29,8 @@ export const SUPPORTED_FPS: FrameRate[] = [1, 5, 10, 12, 15, 24, 25, 30, 60];
 
 export type OutputFormat = 'jpg' | 'png' | 'webp' | 'avif';
 
-/** Frame-extraction cadence: fixed FPS, one frame every N seconds, a fully manual custom interval, or smart scene-change detection. */
-export type CadenceMode = 'fps' | 'interval' | 'manual' | 'scene';
+/** Frame-extraction cadence: fixed FPS, one frame every N seconds, a fully manual custom interval, smart scene-change detection, or N frames spread evenly across the whole video. */
+export type CadenceMode = 'fps' | 'interval' | 'manual' | 'scene' | 'evenly';
 /** Unit for the manual/custom cadence input. */
 export type ManualUnit = 'fps' | 'seconds' | 'minutes';
 
@@ -64,6 +64,35 @@ export const manualToFps = (unit: ManualUnit, value: number): number => {
   if (unit === 'fps') return clampManualFps(value);
   if (unit === 'seconds') return 1 / clampManualSeconds(value);
   return 1 / (clampManualMinutes(value) * 60);
+};
+
+/* ── Evenly-spaced cadence (zap.tools-style "N evenly-spaced thumbnails") ── */
+
+/** "Evenly spaced" frame-count bounds: 2–100 frames per video. */
+export const MIN_EVEN_COUNT = 2;
+export const MAX_EVEN_COUNT = 100;
+export const DEFAULT_EVEN_COUNT = 12;
+
+/** Quick-pick counts offered in the extractor UI for evenly-spaced mode. */
+export const EVEN_COUNT_PRESETS = [6, 12, 24, 48] as const;
+
+/** Clamp an evenly-spaced frame count into the sane 2–100 range (whole frames). */
+export const clampEvenCount = (value: number): number => {
+  if (!Number.isFinite(value)) return DEFAULT_EVEN_COUNT;
+  return Math.min(MAX_EVEN_COUNT, Math.max(MIN_EVEN_COUNT, Math.round(value)));
+};
+
+/**
+ * Effective FPS for the extraction pipeline when running in evenly-spaced
+ * mode. Capture slots run t=0..duration inclusive (floor(duration*fps)+1
+ * slots), so fps = (N-1)/duration yields exactly N slots: the first frame
+ * and the last frame included — the same convention as the /video-to-pdf
+ * "even" mode. The caller also passes maxFrames=N, which caps the output
+ * even if float rounding lands a slot over the boundary.
+ */
+export const evenCountToFps = (count: number, duration: number): number => {
+  const n = clampEvenCount(count);
+  return (n - 1) / Math.max(duration, 0.001);
 };
 
 /* ── Smart scene-detection cadence ────────────────────────────────────────── */

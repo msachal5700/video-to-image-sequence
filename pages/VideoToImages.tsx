@@ -3,7 +3,7 @@ import { Loader2, CheckCircle2, Download, AlertTriangle, Eye, X, Film, Copy } fr
 import Dropzone from '../components/Dropzone';
 import Controls from '../components/Controls';
 import InterstitialAd from '../components/InterstitialAd';
-import { AppState, FrameRate, VideoMetadata, ProcessingStats, OutputFormat, CadenceMode, ManualUnit, clampIntervalSeconds, manualToFps, DEFAULT_SCENE_SENSITIVITY, clampSceneSensitivity } from '../types';
+import { AppState, FrameRate, VideoMetadata, ProcessingStats, OutputFormat, CadenceMode, ManualUnit, clampIntervalSeconds, manualToFps, DEFAULT_SCENE_SENSITIVITY, clampSceneSensitivity, DEFAULT_EVEN_COUNT, clampEvenCount, evenCountToFps } from '../types';
 import { extractFramesAndZip, formatTime } from '../utils/videoProcessor';
 import { extractSceneFramesAndZip } from '../services/sceneExtractor';
 import { useToast } from '../components/Toast';
@@ -48,6 +48,10 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
   const [manualUnit, setManualUnit] = useState<ManualUnit>('fps');
   const [manualValue, setManualValue] = useState<number>(2);
   const [sceneSensitivity, setSceneSensitivity] = useState<number>(DEFAULT_SCENE_SENSITIVITY);
+  // "Evenly spaced" cadence: extract exactly N frames spread across the
+  // whole video (storyboards, contact sheets, quick overviews) — the user
+  // picks a count, not a rate, so no duration maths is needed.
+  const [evenCount, setEvenCount] = useState<number>(DEFAULT_EVEN_COUNT);
   // Opt-in settle capture for Smart scenes: keep the settled frame after a
   // change instead of the frame at the cut (screen recordings / tutorials).
   const [settleCapture, setSettleCapture] = useState<boolean>(false);
@@ -159,18 +163,27 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
     // Manual mode likewise converts the custom unit (fps/seconds/minutes)
     // into an effective FPS. "Smart scenes" uses a dedicated two-phase pipeline:
     // detect scene cuts first, then export exactly one frame per scene.
+    // "Evenly spaced" converts a frame count N into (N-1)/duration, so the
+    // floor+1 capture slots land exactly N frames from the first frame to
+    // the last (see evenCountToFps), and maxFrames=N below caps the output
+    // even if float rounding adds a slot.
     // The lower bound guarantees at least one frame even for very short clips.
     const isSceneMode = cadenceMode === 'scene';
+    const isEvenlyMode = cadenceMode === 'evenly';
     const effectiveFps = isSceneMode
       ? 0
-      : cadenceMode === 'interval'
+      : isEvenlyMode
+        ? Math.max(evenCountToFps(evenCount, videoMetadata?.duration ?? 0), videoMetadata ? 1 / Math.max(videoMetadata.duration, 0.001) : 0)
+        : cadenceMode === 'interval'
         ? Math.max(1 / intervalSeconds, videoMetadata ? 1 / Math.max(videoMetadata.duration, 0.001) : 0)
         : cadenceMode === 'manual'
           ? Math.max(manualToFps(manualUnit, manualValue), videoMetadata ? 1 / Math.max(videoMetadata.duration, 0.001) : 0)
           : selectedFps;
     const zipSuffix = isSceneMode
       ? 'smart_scenes'
-      : cadenceMode === 'interval'
+      : isEvenlyMode
+        ? `evenly_${evenCount}`
+        : cadenceMode === 'interval'
         ? `every_${intervalSeconds}s`
         : cadenceMode === 'manual'
           ? `manual_${manualValue}${manualUnit}`
@@ -220,7 +233,7 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
                 file: queue[i],
                 fps: effectiveFps,
                 format: outputFormat,
-                maxFrames: 5000,
+                maxFrames: isEvenlyMode ? evenCount : 5000,
                 maxWidth,
                 onProgress: (stats) => {
                   setProcessingStats(stats);
@@ -261,7 +274,7 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
           showToast('Frames extracted successfully! Your ZIP is ready to download.', 'success');
         }
     }
-  }, [queue, currentQueueIndex, selectedFps, cadenceMode, intervalSeconds, manualUnit, manualValue, sceneSensitivity, settleCapture, videoMetadata, outputFormat, maxWidth, completedZips, handleFrame, cleanupFrameUrls, showToast]);
+  }, [queue, currentQueueIndex, selectedFps, cadenceMode, intervalSeconds, manualUnit, manualValue, sceneSensitivity, settleCapture, evenCount, videoMetadata, outputFormat, maxWidth, completedZips, handleFrame, cleanupFrameUrls, showToast]);
 
   const handleCancelQueue = () => {
     cancelRef.current = true;
@@ -390,6 +403,8 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
                   settleCapture={settleCapture}
                   onSettleCaptureChange={setSettleCapture}
                   detectedScenes={detectedScenes}
+                  evenCount={evenCount}
+                  onEvenCountChange={(n) => setEvenCount(clampEvenCount(n))}
                   outputFormat={outputFormat}
                   onFormatChange={setOutputFormat}
                   maxWidth={maxWidth}
