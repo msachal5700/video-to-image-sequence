@@ -124,6 +124,32 @@ const Footer = () => {
             style={{ display: 'block', height: '40px', width: 'auto', border: 0 }}
           />
         </a>
+        <a
+          href="https://twelve.tools"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://twelve.tools/badge0-white.svg"
+            alt="Featured on Twelve Tools"
+            loading="lazy"
+            style={{ display: 'block', height: '40px', width: 'auto', border: 0 }}
+          />
+        </a>
+        <a
+          href="https://postlaunchkit.com/directory/videotoimagesequence/"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://postlaunchkit.com/static/badge-listed-compact.svg"
+            alt="Listed on PostLaunchKit"
+            width="220"
+            height="36"
+            loading="lazy"
+            style={{ display: 'block', height: '40px', width: 'auto', border: 0 }}
+          />
+        </a>
       </div>
     </footer>
   );
