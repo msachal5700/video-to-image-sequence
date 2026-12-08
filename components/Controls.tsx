@@ -195,7 +195,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'fps'}
                   onClick={() => onCadenceModeChange('fps')}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border active:scale-95 ${
                     cadenceMode === 'fps'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -208,7 +208,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'interval'}
                   onClick={() => onCadenceModeChange('interval')}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border active:scale-95 ${
                     cadenceMode === 'interval'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -221,7 +221,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'manual'}
                   onClick={() => onCadenceModeChange('manual')}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border active:scale-95 ${
                     cadenceMode === 'manual'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -234,7 +234,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'scene'}
                   onClick={() => onCadenceModeChange('scene')}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border active:scale-95 ${
                     cadenceMode === 'scene'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'
@@ -247,7 +247,7 @@ const Controls: React.FC<ControlsProps> = ({
                   role="tab"
                   aria-selected={cadenceMode === 'evenly'}
                   onClick={() => onCadenceModeChange('evenly')}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-50 border active:scale-95 ${
                     cadenceMode === 'evenly'
                       ? 'bg-cyan-500 text-gray-950 border-cyan-500'
                       : 'bg-gray-950 border-gray-800 text-gray-400 hover:border-gray-700'

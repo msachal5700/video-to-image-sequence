@@ -260,7 +260,7 @@ const Home: React.FC = () => {
               don't dead-end (Clarity showed dead taps on this tab) */}
           <span
             aria-current="page"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-cyan-500 text-gray-950 shadow-lg shadow-cyan-500/20 cursor-default"
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-cyan-500 text-gray-950 shadow-lg shadow-cyan-500/20 cursor-default select-none transition-transform active:scale-[0.97]"
           >
             {t('home.tabs.toImages')}
           </span>
