@@ -30,6 +30,11 @@ const PARTNERS = [
     url: 'https://aiquickprompt.com',
     body: 'AIQuickPrompt keeps your best AI prompts in one place. Save, Optimise, Collaborate and Organize prompts for ChatGPT, Claude, and Gemini, then find and reuse them from any device.',
   },
+  {
+    name: 'We Are Founders',
+    url: 'https://directory.wearefounders.uk/',
+    body: 'We Are Founders is a hand-reviewed directory of tools and resources for startup founders. Every listing is checked by a human, so founders can discover software that is actually worth trying.',
+  },
 ];
 
 const mediaPartnerSchema = {
