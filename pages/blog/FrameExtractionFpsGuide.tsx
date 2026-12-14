@@ -170,10 +170,10 @@ const FrameExtractionFpsGuide: React.FC = () => {
                 Extract Frames →
               </Link>
               <Link
-                to="/extract-frame-every-10-seconds"
+                to="/extract-frame-every-5-seconds"
                 className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border border-cyan-700 text-cyan-300 hover:bg-cyan-950/60 font-bold font-display text-sm transition-colors"
               >
-                Every 10 Seconds →
+                Every N Seconds →
               </Link>
             </div>
           </div>
