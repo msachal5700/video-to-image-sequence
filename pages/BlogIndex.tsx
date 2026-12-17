@@ -7,6 +7,12 @@ import { isIndexablePath } from '../utils/indexingPolicy';
 
 const allPosts = [
   {
+    slug: "how-to-split-pdf-pages",
+    title: "How to Split PDF Pages and Extract Only the Pages You Need",
+    date: "December 17, 2026",
+    description: "Separate PDF pages four ways — a free in-browser splitter with visual page picking, Adobe Acrobat, Mac Preview, and print-to-PDF — plus which method fits which job and what each does to your document.",
+  },
+  {
     slug: "webm-to-png-guide",
     title: "How to Convert WebM to PNG (Extract Frames from a WebM Video)",
     date: "November 7, 2026",
