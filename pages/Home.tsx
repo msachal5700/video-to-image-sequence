@@ -193,8 +193,9 @@ const Home: React.FC = () => {
     '/webp-to-png', // 10: WebP to PNG Converter
     '/image-to-pdf', // 11: Image to PDF Converter
     '/webm-to-mp4', // 12: WebM to MP4 Converter
+    '/split-pdf', // 13: Split PDF — Separate Pages
   ];
-  const relatedEmojis = ['🎯', '🖼️', '🎨', '📚', '🎬', '🔄', '✂️', '📷', '📸', '🎞️', '🔀', '📄', '🎥'];
+  const relatedEmojis = ['🎯', '🖼️', '🎨', '📚', '🎬', '🔄', '✂️', '📷', '📸', '🎞️', '🔀', '📄', '🎥', '🗂️'];
 
   return (
     <div className="w-full mx-auto pb-16 font-sans">

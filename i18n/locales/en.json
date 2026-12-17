@@ -499,6 +499,10 @@
       {
         "title": "WebM to MP4 Converter",
         "desc": "Convert WebM clips to MP4 that plays everywhere. Nothing uploaded."
+      },
+      {
+        "title": "Split PDF — Separate Pages",
+        "desc": "See every page, pick the ones to keep, save a new PDF. Nothing uploaded."
       }
     ],
     "faq": {
@@ -928,6 +932,14 @@
     "h1Sub": "Combine Images into One PDF Free",
     "hero": "Turn a pile of JPG, PNG, or WebP images into a single tidy PDF — in the order you choose, at full quality, without uploading anything. Pick Fit to image for pixel-exact pages, or A4 / Letter for printable documents.",
     "keywords": "image to pdf, jpg to pdf, png to pdf, combine images into pdf, image to pdf converter free, webp to pdf"
+  },
+  "splitPdf": {
+    "title": "Split PDF — Separate & Extract Pages Online Free, No Upload",
+    "description": "Split a PDF free in your browser: see every page, pick the ones to keep, or cut by ranges. No upload, no signup, no watermark — pages copied exactly.",
+    "h1": "Split PDF",
+    "h1Sub": "Separate Pages, Save Only What You Need",
+    "hero": "Drop a PDF and see every page before you create anything. Tick the pages to keep and save them as one new PDF, cut the document by page ranges, or split it into single pages — entirely in your browser, with nothing uploaded.",
+    "keywords": "split pdf, separate pdf pages, extract pages from pdf, pdf splitter, split pdf online free, extract pdf pages no upload, divide pdf into pages"
   },
   "webmToMp4": {
     "title": "WebM to MP4 Converter — Convert WebM to MP4 Free Online",

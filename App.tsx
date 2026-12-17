@@ -95,6 +95,8 @@ const SpriteSheetSlicer = lazy(() => import('./pages/SpriteSheetSlicer'));
 const DiscordStickerMaker = lazy(() => import('./pages/DiscordStickerMaker'));
 const LastFrameExtractor = lazy(() => import('./pages/LastFrameExtractor'));
 const VideoToPdf = lazy(() => import('./pages/VideoToPdf'));
+const SplitPdf = lazy(() => import('./pages/SplitPdf'));
+const HowToSplitPdfPages = lazy(() => import('./pages/blog/HowToSplitPdfPages'));
 const VideoFramesForAiDatasets = lazy(() => import('./pages/VideoFramesForAiDatasets'));
 const VideoToImageSequenceForBlender = lazy(() => import('./pages/VideoToImageSequenceForBlender'));
 const VideoFrameForYoutubeThumbnail = lazy(() => import('./pages/VideoFrameForYoutubeThumbnail'));
@@ -288,6 +290,8 @@ const App: React.FC = () => {
                 <Route path="/discord-sticker-maker" element={<DiscordStickerMaker />} />
                 <Route path="/last-frame-extractor" element={<LastFrameExtractor />} />
                 <Route path="/video-to-pdf" element={<VideoToPdf />} />
+                <Route path="/split-pdf" element={<SplitPdf />} />
+                <Route path="/blog/how-to-split-pdf-pages" element={<HowToSplitPdfPages />} />
                 <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
                 <Route path="/terms-of-service" element={<Navigate to="/terms" replace />} />
                 <Route path="/about-us" element={<Navigate to="/about" replace />} />

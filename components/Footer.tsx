@@ -43,6 +43,7 @@ const Footer = () => {
               <li><Link to="/discord-sticker-maker" className="text-gray-600 hover:text-cyan-400 transition">Discord Sticker Maker</Link></li>
               <li><Link to="/last-frame-extractor" className="text-gray-600 hover:text-cyan-400 transition">Last Frame Extractor</Link></li>
               <li><Link to="/video-to-pdf" className="text-gray-600 hover:text-cyan-400 transition">Video to PDF</Link></li>
+              <li><Link to="/split-pdf" className="text-gray-600 hover:text-cyan-400 transition">Split PDF — Separate Pages</Link></li>
               <li><Link to="/video-looper" className="text-gray-600 hover:text-cyan-400 transition">Video Looper</Link></li>
               <li><Link to="/image-crop" className="text-gray-600 hover:text-cyan-400 transition">Freeform Image Crop</Link></li>
               {/* Review phase (2026-10-29): YouTube Thumbnail Downloader removed from footer during AdSense review — restore after decision. */}

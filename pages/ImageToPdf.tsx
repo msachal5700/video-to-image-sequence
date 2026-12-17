@@ -287,6 +287,10 @@ const ImageToPdf: React.FC = () => {
             <h3 className="text-cyan-400 font-semibold mb-2 text-sm">Video to PDF</h3>
             <p className="text-gray-500 text-xs">Turn video frames into a PDF contact sheet.</p>
           </Link>
+          <Link to="/split-pdf" className="bg-gray-900 border border-gray-800 rounded-2xl p-5 hover:border-cyan-500 transition block">
+            <h3 className="text-cyan-400 font-semibold mb-2 text-sm">Split PDF</h3>
+            <p className="text-gray-500 text-xs">See every page, pick the ones to keep, save a new PDF. Nothing uploaded.</p>
+          </Link>
           <Link to="/image-crop" className="bg-gray-900 border border-gray-800 rounded-2xl p-5 hover:border-cyan-500 transition block">
             <h3 className="text-cyan-400 font-semibold mb-2 text-sm">Freeform Image Crop</h3>
             <p className="text-gray-500 text-xs">Crop an image before adding it to your PDF.</p>
