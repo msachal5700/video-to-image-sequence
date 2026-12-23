@@ -7,6 +7,24 @@ import { isIndexablePath } from '../utils/indexingPolicy';
 
 const allPosts = [
   {
+    slug: "convert-video-to-pdf-guide",
+    title: "How to Convert Video to PDF: Turn Any Video into a Paginated Document",
+    date: "December 23, 2026",
+    description: "A PDF cannot hold motion, so video to PDF means extracting frames and assembling pages. Three methods compared — browser tool, FFmpeg + img2pdf, FFmpeg + ImageMagick — plus interval guidance.",
+  },
+  {
+    slug: "smaller-video-frames-guide",
+    title: "How to Make Extracted Video Frames Smaller (Without Losing the Shots You Need)",
+    date: "December 23, 2026",
+    description: "Extracted frames come out huge because every frame is a full-resolution photo. Shrink while extracting, or after with FFmpeg and ImageMagick — and which width fits which job.",
+  },
+  {
+    slug: "extract-frames-from-youtube-video",
+    title: "How to Extract Frames from a YouTube Video (5 Methods That Work)",
+    date: "December 23, 2026",
+    description: "Five ways to get a still frame from a YouTube video — Chrome's Save video frame as, Firefox snapshot, browser sequence extraction, yt-dlp + FFmpeg, and VLC — plus the resolution trap to avoid.",
+  },
+  {
     slug: "how-to-split-pdf-pages",
     title: "How to Split PDF Pages and Extract Only the Pages You Need",
     date: "December 17, 2026",
