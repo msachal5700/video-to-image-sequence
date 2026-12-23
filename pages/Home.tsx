@@ -300,6 +300,9 @@ const Home: React.FC = () => {
           <Link to="/video-looper" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-full text-xs sm:text-sm text-gray-300 hover:text-cyan-400 hover:border-cyan-800 transition-all">
             <span>🔁</span> Video Looper
           </Link>
+          <Link to="/extract-frame-every-5-seconds" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-full text-xs sm:text-sm text-gray-300 hover:text-cyan-400 hover:border-cyan-800 transition-all">
+            <span>⏱️</span> Frame Every 5 Seconds
+          </Link>
         </div>
       </div>
 
@@ -588,6 +591,116 @@ const Home: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* ── CHOOSING AN EXTRACTION MODE + VERIFYING PRIVACY (English only;
+          localized homepages are noindexed and keep their translated copy) ── */}
+      {pageLang === 'en' && (
+        <section id="choosing-a-mode" className="max-w-4xl mx-auto py-16 px-4">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4 font-display">
+            Which Frame Extraction Mode Should You Use?
+          </h2>
+          <p className="text-gray-400 mb-6 leading-relaxed">
+            Converting a video to an image sequence is not one job — the right
+            settings depend on what the frames are for. Extracting every frame
+            of a 30 fps clip gives you 1,800 images per minute of footage,
+            which is exactly right for some work and unusable for other work.
+            Use this guide to pick before you extract, so you do not end up
+            sorting thousands of near-identical stills by hand.
+          </p>
+          <div className="space-y-5 mb-8">
+            <div>
+              <p className="text-white font-semibold mb-1">Every frame, at full frame rate</p>
+              <p className="text-gray-400 leading-relaxed">
+                Choose this when frame-to-frame continuity matters: rotoscoping,
+                motion analysis, flipbook-style animation, or rebuilding the
+                clip elsewhere. Our{' '}
+                <Link to="/video-to-frames" className="text-cyan-400 underline hover:text-cyan-300">
+                  video to frames extractor
+                </Link>{' '}
+                exports the complete sequence in order, ready to import as an
+                image sequence into Blender, After Effects, or Premiere Pro.
+              </p>
+            </div>
+            <div>
+              <p className="text-white font-semibold mb-1">One frame every few seconds</p>
+              <p className="text-gray-400 leading-relaxed">
+                Choose this for storyboards, lecture notes, product demos, and
+                reviewing long recordings. Sampling at a fixed interval keeps
+                the set small and evenly spaced. The{' '}
+                <Link to="/extract-frame-every-5-seconds" className="text-cyan-400 underline hover:text-cyan-300">
+                  extract a frame every 5 seconds tool
+                </Link>{' '}
+                offers 1, 5, 10, and 30 second presets plus a custom interval,
+                so a ten-minute video becomes 120 frames instead of 18,000.
+              </p>
+            </div>
+            <div>
+              <p className="text-white font-semibold mb-1">One exact moment</p>
+              <p className="text-gray-400 leading-relaxed">
+                Choose this for thumbnails, posters, and documentation. If you
+                know the timestamp,{' '}
+                <Link to="/extract-frame-at-timestamp" className="text-cyan-400 underline hover:text-cyan-300">
+                  extract the frame at that exact second
+                </Link>
+                ; if you would rather scrub visually,{' '}
+                <Link to="/screenshot-from-video" className="text-cyan-400 underline hover:text-cyan-300">
+                  take a screenshot from the video
+                </Link>{' '}
+                and save the frame you are looking at. For a single still you
+                plan to edit, export PNG for lossless quality with our{' '}
+                <Link to="/video-to-png" className="text-cyan-400 underline hover:text-cyan-300">
+                  video to PNG converter
+                </Link>
+                ; for sharing, JPG keeps files small via the{' '}
+                <Link to="/video-to-jpg" className="text-cyan-400 underline hover:text-cyan-300">
+                  video to JPG converter
+                </Link>
+                .
+              </p>
+            </div>
+            <div>
+              <p className="text-white font-semibold mb-1">Frames for AI training or 3D work</p>
+              <p className="text-gray-400 leading-relaxed">
+                Dataset builders usually want evenly spaced, deduplicated
+                frames at a consistent size — see our guide to{' '}
+                <Link to="/video-frames-for-ai-datasets" className="text-cyan-400 underline hover:text-cyan-300">
+                  extracting video frames for AI datasets
+                </Link>
+                . Animators bringing footage into a 3D scene should start with{' '}
+                <Link to="/video-to-image-sequence-for-blender" className="text-cyan-400 underline hover:text-cyan-300">
+                  video to image sequence for Blender
+                </Link>
+                , which covers numbering and import settings.
+              </p>
+            </div>
+          </div>
+          <h3 className="text-xl font-bold mb-3 font-display">
+            How to Verify Your Video Never Leaves Your Device
+          </h3>
+          <p className="text-gray-400 mb-4 leading-relaxed">
+            Many online converters upload your file to a server, process it
+            there, and send images back. This tool does the opposite: decoding
+            and encoding happen in your browser's memory, which you can check
+            yourself in under a minute. Open your browser's developer tools,
+            switch to the Network tab, then drop a video onto this page and
+            extract frames. You will see the page's own assets load, but no
+            request carrying your video file — because there is no upload
+            endpoint for it to go to. You can even disconnect from the
+            internet after the page loads and extraction still works. That is
+            the practical difference for unreleased footage, client work, and
+            personal recordings: nothing to leak, expire, or be retained.
+          </p>
+          <p className="text-gray-400 leading-relaxed">
+            The same local-processing approach powers our{' '}
+            <Link to="/split-pdf" className="text-cyan-400 underline hover:text-cyan-300">
+              split PDF tool
+            </Link>
+            , which separates and extracts PDF pages without uploading the
+            document — useful when the file is a contract, invoice, or ID scan
+            you would rather not send to a stranger's server.
+          </p>
+        </section>
+      )}
 
       {/* ── FAQ Section ── */}
       <section id="faq" className="max-w-3xl mx-auto py-16 px-4">
