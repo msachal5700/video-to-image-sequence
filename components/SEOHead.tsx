@@ -7,7 +7,7 @@ import {
   splitLangPrefix,
   isLocalizedPath,
 } from '../utils/localizedRoutes';
-import { isIndexableUrl } from '../utils/indexingPolicy';
+import { isIndexablePath, isIndexableUrl } from '../utils/indexingPolicy';
 
 interface SEOHeadProps {
   title: string;
@@ -127,7 +127,11 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     // Set robots. Pages withheld by config/indexing-policy.json (including
     // every localized URL while publishLocalizedPages is false) are noindexed
     // here, so the prerendered HTML carries the tag without per-page edits.
-    const withheld = noindex || !isIndexableUrl(canonical);
+    // Also check the actual URL being served: some pages (video-to-frames,
+    // video-to-jpg) hardcode the English canonical, so a localized route
+    // would otherwise look indexable via its canonical alone.
+    const withheld =
+      noindex || !isIndexableUrl(canonical) || !isIndexablePath(window.location.pathname);
     const robotsContent = withheld
       ? (nofollow ? "noindex, nofollow" : "noindex, follow")
       : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
