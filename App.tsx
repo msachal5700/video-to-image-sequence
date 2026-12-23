@@ -97,6 +97,9 @@ const LastFrameExtractor = lazy(() => import('./pages/LastFrameExtractor'));
 const VideoToPdf = lazy(() => import('./pages/VideoToPdf'));
 const SplitPdf = lazy(() => import('./pages/SplitPdf'));
 const HowToSplitPdfPages = lazy(() => import('./pages/blog/HowToSplitPdfPages'));
+const ConvertVideoToPdfGuide = lazy(() => import('./pages/blog/ConvertVideoToPdfGuide'));
+const SmallerVideoFramesGuide = lazy(() => import('./pages/blog/SmallerVideoFramesGuide'));
+const ExtractFramesYoutubeGuide = lazy(() => import('./pages/blog/ExtractFramesYoutubeGuide'));
 const VideoFramesForAiDatasets = lazy(() => import('./pages/VideoFramesForAiDatasets'));
 const VideoToImageSequenceForBlender = lazy(() => import('./pages/VideoToImageSequenceForBlender'));
 const VideoFrameForYoutubeThumbnail = lazy(() => import('./pages/VideoFrameForYoutubeThumbnail'));
@@ -292,6 +295,9 @@ const App: React.FC = () => {
                 <Route path="/video-to-pdf" element={<VideoToPdf />} />
                 <Route path="/split-pdf" element={<SplitPdf />} />
                 <Route path="/blog/how-to-split-pdf-pages" element={<HowToSplitPdfPages />} />
+                <Route path="/blog/convert-video-to-pdf-guide" element={<ConvertVideoToPdfGuide />} />
+                <Route path="/blog/smaller-video-frames-guide" element={<SmallerVideoFramesGuide />} />
+                <Route path="/blog/extract-frames-from-youtube-video" element={<ExtractFramesYoutubeGuide />} />
                 <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
                 <Route path="/terms-of-service" element={<Navigate to="/terms" replace />} />
                 <Route path="/about-us" element={<Navigate to="/about" replace />} />
