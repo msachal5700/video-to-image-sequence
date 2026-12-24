@@ -7,6 +7,7 @@ import SEOHead from '../components/SEOHead';
 import { localizedUrl } from '../utils/localizedRoutes';
 import { useTranslation } from 'react-i18next';
 import { usePageLang } from '../hooks/usePageLang';
+import FramesCountCalculator from '../components/FramesCountCalculator';
 
 const Home: React.FC = () => {
   const { t } = useTranslation();
@@ -631,7 +632,7 @@ const Home: React.FC = () => {
                   extract a frame every 5 seconds tool
                 </Link>{' '}
                 offers 1, 5, 10, and 30 second presets plus a custom interval,
-                so a ten-minute video becomes 120 frames instead of 18,000.
+                so a ten-minute video becomes 121 frames instead of 18,000.
               </p>
             </div>
             <div>
@@ -701,6 +702,9 @@ const Home: React.FC = () => {
           </p>
         </section>
       )}
+
+      {/* ── FRAMES COUNT CALCULATOR (English only, like the mode guide) ── */}
+      {pageLang === 'en' && <FramesCountCalculator />}
 
       {/* ── FAQ Section ── */}
       <section id="faq" className="max-w-3xl mx-auto py-16 px-4">
