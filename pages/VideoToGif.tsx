@@ -9,6 +9,7 @@ import GoogleAdUnit from '../components/GoogleAdUnit';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { extractFramesAndZip, formatBytes } from '../utils/videoProcessor';
+import { isMkvFile, isSupportedVideoFile, probeMkvMetadata } from '../utils/mkvSupport';
 import { useToast } from '../components/Toast';
 
 const MAX_FRAMES = 150;
@@ -86,14 +87,24 @@ const VideoToGifTool: React.FC = () => {
   }, [gifUrl]);
 
   const handleFileSelect = useCallback((selectedFile: File) => {
-    if (!selectedFile.type.startsWith('video/')) {
-      showToast('Invalid file type. Please select an MP4, MOV, or WEBM video file.', 'error');
+    if (!isSupportedVideoFile(selectedFile, true)) {
+      showToast('Invalid file type. Please select an MP4, MOV, WEBM, or MKV video file.', 'error');
       return;
     }
     setFile(selectedFile);
     setGifUrl(null);
     setToolState('idle');
     setErrorMsg(null);
+    if (isMkvFile(selectedFile)) {
+      probeMkvMetadata(selectedFile)
+        .then((meta) => setMeta({ name: selectedFile.name, duration: meta.duration, width: meta.width, height: meta.height }))
+        .catch((err) => {
+          setFile(null);
+          const msg = err instanceof Error ? err.message : '';
+          showToast(msg.includes(':') ? msg.split(':').slice(1).join(':').trim() : 'Could not read this MKV file. It may be corrupted or use an unsupported codec.', 'error');
+        });
+      return;
+    }
     const video = document.createElement('video');
     video.preload = 'metadata';
     const objectUrl = URL.createObjectURL(selectedFile);
@@ -201,7 +212,7 @@ const VideoToGifTool: React.FC = () => {
       <div className="bg-gray-900 border border-gray-800 rounded-3xl shadow-2xl shadow-black/50 p-1">
         {!file ? (
           <div className="p-8 bg-gray-900/50 rounded-2xl">
-            <Dropzone onFileSelect={handleFileSelect} />
+            <Dropzone onFileSelect={handleFileSelect} acceptMkv />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 mb-4">
               <div className="text-center space-y-2">
                 <div className="w-12 h-12 bg-cyan-950/50 border border-cyan-900 rounded-full flex items-center justify-center mx-auto text-cyan-400 font-bold text-xl">🔒</div>
@@ -495,10 +506,10 @@ const VideoToGif: React.FC = () => {
       <section className="max-w-4xl mx-auto py-12 px-4">
         <h2 className="text-2xl md:text-3xl font-bold mb-4 font-display">Supported Video Formats</h2>
         <p className="text-gray-400 leading-relaxed mb-6">
-          Best supported: MP4, MOV, and WEBM. Other formats such as AVI or MKV may work only when your browser supports the video codec.
+          Supported: MP4, MOV, WEBM, and MKV. MKV decoding depends on the codec inside — H.264/VP9/AV1 work in modern browsers, HEVC needs Chrome or Safari.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {['MP4', 'MOV', 'WEBM'].map(format => (
+          {['MP4', 'MOV', 'WEBM', 'MKV'].map(format => (
             <div key={format} className="bg-gray-900 border border-gray-800 rounded-lg p-4 text-center">
               <p className="text-cyan-400 font-bold text-lg">{format}</p>
               <p className="text-gray-500 text-xs mt-1">Best Supported</p>

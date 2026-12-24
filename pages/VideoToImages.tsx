@@ -5,6 +5,7 @@ import Controls from '../components/Controls';
 import InterstitialAd from '../components/InterstitialAd';
 import { AppState, FrameRate, VideoMetadata, ProcessingStats, OutputFormat, CadenceMode, ManualUnit, clampIntervalSeconds, manualToFps, DEFAULT_SCENE_SENSITIVITY, clampSceneSensitivity, DEFAULT_EVEN_COUNT, clampEvenCount, evenCountToFps } from '../types';
 import { extractFramesAndZip, formatTime } from '../utils/videoProcessor';
+import { isMkvFile, isSupportedVideoFile, probeMkvMetadata } from '../utils/mkvSupport';
 import { extractSceneFramesAndZip } from '../services/sceneExtractor';
 import { useToast } from '../components/Toast';
 import { openFeedbackWidget } from '../components/FeedbackWidget';
@@ -96,14 +97,35 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
   }, [cleanupFrameUrls]);
 
   const handleFileSelect = useCallback((selectedFile: File) => {
-    if (!selectedFile.type.startsWith('video/')) {
-      showToast('Invalid file type. Please select an MP4, MOV, or WEBM video file.', 'error');
+    if (!isSupportedVideoFile(selectedFile, true)) {
+      showToast('Invalid file type. Please select an MP4, MOV, WEBM, or MKV video file.', 'error');
       return; 
     }
 
     setQueue(prev => {
       const isFirst = prev.length === 0;
-      if (isFirst) {
+      if (isFirst && isMkvFile(selectedFile)) {
+        // Browsers can't load MKV metadata via <video>; probe via the lazy
+        // Mediabunny chunk. Undecodable codecs surface an honest error here,
+        // before the user configures an extraction that cannot run.
+        probeMkvMetadata(selectedFile)
+          .then((meta) => setVideoMetadata({
+            name: selectedFile.name,
+            duration: meta.duration,
+            width: meta.width,
+            height: meta.height,
+            originalSize: selectedFile.size,
+            type: selectedFile.type || 'video/x-matroska',
+          }))
+          .catch((err) => {
+            console.error('Error parsing MKV metadata', err);
+            // Drop the undecodable file from the queue so the dropzone
+            // returns instead of a stuck queue with no controls.
+            setQueue(prev => prev.filter(f => f !== selectedFile));
+            const msg = err instanceof Error ? err.message : '';
+            showToast(msg.includes(':') ? msg.split(':').slice(1).join(':').trim() : 'Could not read this MKV file. It may be corrupted or use an unsupported codec.', 'error');
+          });
+      } else if (isFirst) {
         try {
           const video = document.createElement('video');
           video.preload = 'metadata';
@@ -169,6 +191,12 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
     // even if float rounding adds a slot.
     // The lower bound guarantees at least one frame even for very short clips.
     const isSceneMode = cadenceMode === 'scene';
+    if (isSceneMode && queue.some(isMkvFile)) {
+      // Smart scenes seeks with a <video> element, which cannot play MKV.
+      setErrorMessage('Smart scenes mode does not support MKV files yet. Choose FPS, interval, manual, or evenly spaced mode for MKV — those extract MKV frames normally.');
+      setAppState(AppState.ERROR);
+      return;
+    }
     const isEvenlyMode = cadenceMode === 'evenly';
     const effectiveFps = isSceneMode
       ? 0
@@ -353,7 +381,7 @@ const VideoToImages: React.FC<VideoToImagesProps> = ({ initialIntervalSeconds, i
       <div className="bg-gray-900 border border-gray-800 rounded-3xl shadow-2xl shadow-black/50 p-1">
         {queue.length === 0 ? (
           <div className="p-8 bg-gray-900/50 rounded-2xl">
-            <Dropzone onFileSelect={handleFileSelect} />
+            <Dropzone onFileSelect={handleFileSelect} acceptMkv />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 mb-4">
                <div className="text-center space-y-2">
                   <div className="w-12 h-12 bg-cyan-950/50 border border-cyan-900 rounded-full flex items-center justify-center mx-auto text-cyan-400 font-bold text-xl">🔒</div>

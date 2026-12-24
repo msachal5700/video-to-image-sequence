@@ -1,12 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState, useId } from 'react';
 import { UploadCloud, FileVideo, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { isSupportedVideoFile } from '../utils/mkvSupport';
 
 interface DropzoneProps {
   onFileSelect: (file: File) => void;
+  /** Opt-in: also accept .mkv (only tools wired to the MKV extractor). */
+  acceptMkv?: boolean;
 }
 
-const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
+const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect, acceptMkv = false }) => {
   const { t } = useTranslation();
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -88,7 +91,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
   }, []);
 
   const validateAndPassFiles = (files: FileList) => {
-    const validFiles = Array.from(files).filter(f => f.type.startsWith('video/'));
+    const validFiles = Array.from(files).filter(f => isSupportedVideoFile(f, acceptMkv));
     
     if (validFiles.length === 0) {
       setError(t('dropzone.invalid', { defaultValue: 'Please upload a valid video file.' }));
@@ -115,7 +118,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
         id={inputId}
         type="file"
         multiple
-        accept="video/mp4,video/quicktime,video/webm"
+        accept={acceptMkv ? "video/mp4,video/quicktime,video/webm,.mkv,video/x-matroska" : "video/mp4,video/quicktime,video/webm"}
         className="sr-only"
         ref={inputRef}
         onChange={handleFileInput}
@@ -151,7 +154,9 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelect }) => {
                 {t('dropzone.drop')}
               </p>
               <p className="text-gray-500 text-sm mb-1">
-                {t('dropzone.support')}
+                {acceptMkv
+                  ? t('dropzone.supportMkv', { defaultValue: 'MP4, MOV, WEBM, MKV supported · Large files depend on your device and browser · Drop multiple files for batch' })
+                  : t('dropzone.support')}
               </p>
               <p className="text-cyan-400 text-xs underline underline-offset-2">
                 {pickerOpen
