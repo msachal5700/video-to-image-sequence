@@ -1,6 +1,7 @@
 import React from 'react';
 import { ProcessingStats, OutputFormat } from '../types';
 import { extractFramesLegacy } from '../workers/frameExtractor.legacy';
+import { isMkvFile } from './mkvSupport';
 
 export const formatTime = (seconds: number): string => {
   const mins = Math.floor(seconds / 60);
@@ -40,6 +41,14 @@ export interface ProcessVideoOptions {
 
 export const extractFramesAndZip = async (options: ProcessVideoOptions): Promise<Blob> => {
   const { file, fps, format, quality = DEFAULT_FRAME_QUALITY, maxFrames, maxWidth = 0, onProgress, onFrame, workerRef } = options;
+
+  // MKV: browsers can't play Matroska in a <video> element and MP4Box can't
+  // demux it, so MKV goes through the lazy Mediabunny/WebCodecs chunk.
+  // Dynamic import keeps Mediabunny out of the initial bundle.
+  if (isMkvFile(file)) {
+    const { extractMkvFramesAndZip } = await import('./mkvExtractor');
+    return extractMkvFramesAndZip({ file, fps, format, quality, maxFrames, maxWidth, onProgress, onFrame });
+  }
 
   const supportsWorker = typeof OffscreenCanvas !== 'undefined' && typeof VideoDecoder !== 'undefined';
 
