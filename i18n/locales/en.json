@@ -117,7 +117,7 @@
     "description": "Video to image sequence converter — extract frames from any video free in your browser. JPG/PNG/WebP stills, custom FPS, ZIP download. No upload, no signup.",
     "h1": "Video to Image Sequence Converter",
     "h1Sub": "Free — Extract Frames from Any Video",
-    "hero": "Extract every frame from MP4, MOV, and WEBM videos as high-quality JPG, PNG, or WebP images. Choose exact timestamps, custom FPS (1–60), or batch extract thousands of frames for AI datasets. All processing runs locally in your browser — no upload, no account, no limits.",
+    "hero": "Extract every frame from MP4, MOV, WEBM, and MKV videos as high-quality JPG, PNG, or WebP images. Choose exact timestamps, custom FPS (1–60), or batch extract thousands of frames for AI datasets. All processing runs locally in your browser — no upload, no account, no limits.",
     "keywords": "video frame extractor, extract frames from video, free video frame extractor, video to image sequence, video frame grabber, extract frames online, video to jpg sequence, video to png sequence, video to webp, exact timestamp extraction",
     "badge": "Free · No Upload · Local Browser Processing",
     "badges": {
@@ -137,14 +137,14 @@
     "howWorksDesc": "Upload a video, choose your extraction mode — exact timestamp, custom FPS, or every frame — select output format (JPG, PNG, WebP), and download frames instantly. Processing happens entirely in your browser.",
     "simpleProcess": "Three steps:",
     "steps": [
-      "Load your video (MP4, MOV, WEBM).",
+      "Load your video (MP4, MOV, WEBM, MKV).",
       "Pick extraction mode: exact time, FPS, or all frames.",
       "Choose JPG, PNG, or WebP and download."
     ],
     "useCases": "Ideal for AI training datasets, Blender/VFX pipelines, YouTube thumbnails, animation reference, scroll-driven web animations, and frame-by-frame analysis.",
     "formatsTitle": "Supported Video Formats",
-    "formatsDesc1": "Best supported: MP4, MOV, and WEBM (H.264, H.265, VP8, VP9, AV1 where browser supports).",
-    "formatsDesc2": "AVI, MKV, FLV, M4V, OGV, 3GP may work if your browser has the codec. For best results, use MP4 H.264.",
+    "formatsDesc1": "Best supported: MP4, MOV, WEBM, and MKV. MKV extraction runs in this tool and Video to GIF — H.264 and VP9 MKV files are verified; HEVC MKV depends on your browser and hardware.",
+    "formatsDesc2": "If an MKV uses a codec your browser cannot decode, the tool names the codec in an error instead of failing silently. AVI, FLV, M4V, OGV, and 3GP are not supported — convert those to MP4 H.264 first (HandBrake is free).",
     "outputsTitle": "Supported Image Output Formats",
     "outputsDesc": "Extract frames in three formats:",
     "jpgTitle": "JPG/JPEG",
@@ -330,7 +330,7 @@
     "techSpecsRows": [
       [
         "Input Formats",
-        "MP4 (H.264, H.265*), MOV (H.264, ProRes*), WEBM (VP8, VP9, AV1*) — *Browser/hardware dependent"
+        "MP4 (H.264, H.265*), MOV (H.264, ProRes*), WEBM (VP8, VP9, AV1*), MKV (H.264, VP9; HEVC*) — *Browser/hardware dependent"
       ],
       [
         "Output Formats",
@@ -548,7 +548,7 @@
         },
         {
           "q": "What video codecs are supported?",
-          "a": "MP4 (H.264, H.265), MOV (H.264, ProRes*), WEBM (VP8, VP9, AV1*). *Depends on browser hardware support. Safari/iOS has limited H.265/AV1 support."
+          "a": "MP4 (H.264, H.265), MOV (H.264, ProRes*), WEBM (VP8, VP9, AV1*), MKV (H.264 and VP9 verified; HEVC*). *Depends on browser hardware support. Safari/iOS has limited H.265/AV1 support. Undecodable MKV codecs produce an error naming the codec."
         },
         {
           "q": "Can I extract frames from a 4K video?",
