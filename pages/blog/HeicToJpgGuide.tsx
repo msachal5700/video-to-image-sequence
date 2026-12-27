@@ -236,7 +236,7 @@ const HeicToJpgGuide: React.FC = () => {
               <strong className="text-white">The short version:</strong> HEIC is a great storage format and a terrible sharing format. Convert the copy you send, keep the original you archive, and use a converter that runs on your device rather than on someone else's server.
             </p>
             <p className="text-sm text-gray-500">
-              Sources: <a href="https://www.xconvert.com/convert-heic-to-jpg" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">XConvert — HEIC to JPG</a>; <a href="https://blinkimg.com/convert/heic-converter/heic-to-jpg" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">Blinkimg — Convert HEIC to JPG</a>
+              Sources: <a href="https://www.xconvert.com/convert-heic-to-jpg" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">XConvert HEIC to JPG Converter</a>; <a href="https://blinkimg.com/convert/heic-converter/heic-to-jpg" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">Blinkimg — Convert HEIC to JPG</a>
             </p>
           </section>
 

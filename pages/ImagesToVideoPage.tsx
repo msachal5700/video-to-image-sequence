@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'What video format does the Images to Video tool output?',
-    a: 'The tool outputs WebM format (.webm), which is supported by all modern browsers, YouTube, and major editing software packages.'
+    a: 'You can export MP4 (.mp4) or WebM (.webm). MP4 export works in browsers that support MP4 recording (Chrome 126+, Edge, and Safari 17+); in other browsers, such as Firefox, the tool exports WebM instead. Both formats play in modern browsers, YouTube, and major editing software.'
   },
   {
     q: 'How do I control the video speed?',
@@ -73,7 +73,7 @@ const ImagesToVideoPage: React.FC = () => {
   const howToSchema = {
     "@type": "HowTo",
     "name": "How to Convert Images to Video Online",
-    "description": "Learn how to stitch a sequence of images into a WebM video locally in your browser.",
+    "description": "Learn how to stitch a sequence of images into an MP4 or WebM video locally in your browser.",
     "totalTime": "PT1M",
     "step": [
       {
@@ -94,7 +94,7 @@ const ImagesToVideoPage: React.FC = () => {
       {
         "@type": "HowToStep",
         "name": "Save Video File",
-        "text": "Download the generated WebM video file to your local drive."
+        "text": "Download the generated MP4 or WebM video file to your local drive."
       }
     ]
   };
@@ -196,7 +196,7 @@ const ImagesToVideoPage: React.FC = () => {
               <strong className="text-white">Stitch:</strong> Click "Generate Video" to render your images into a single video file.
             </li>
             <li>
-              <strong className="text-white">Download:</strong> Preview the output in the player and click the download button to save it as a WebM file.
+              <strong className="text-white">Download:</strong> Preview the output in the player and click the download button to save it as an MP4 or WebM file.
             </li>
           </ol>
         </div>
@@ -224,7 +224,8 @@ const ImagesToVideoPage: React.FC = () => {
           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
             <h3 className="text-cyan-400 font-semibold mb-2">Output Formats</h3>
             <ul className="text-gray-400 text-xs space-y-1 list-disc pl-4">
-              <li>WebM Video (.webm) - fully compatible HTML5 format supported by all modern video platforms</li>
+              <li>MP4 Video (.mp4) - recommended where your browser supports MP4 recording (Chrome 126+, Edge, Safari 17+)</li>
+              <li>WebM Video (.webm) - fully compatible HTML5 format supported by all modern video platforms; used automatically where MP4 recording is unavailable (e.g. Firefox)</li>
             </ul>
           </div>
         </div>
@@ -293,7 +294,7 @@ const ImagesToVideoPage: React.FC = () => {
           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
             <h3 className="text-white font-semibold mb-2">Video Fails to Play</h3>
             <p className="text-gray-400 text-sm leading-relaxed">
-              The output format is WebM. If your media player does not support WebM natively, you can open it directly in Google Chrome or Mozilla Firefox to view the video, or import it into modern video editing software.
+              If you exported WebM and your media player does not support it natively, open it in Google Chrome or Mozilla Firefox, import it into modern video editing software, or re-export as MP4 in Chrome, Edge, or Safari.
             </p>
           </div>
         </div>
