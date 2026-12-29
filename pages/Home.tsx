@@ -38,7 +38,7 @@ const Home: React.FC = () => {
       "Video to PNG Sequence Online"
     ],
     "url": "https://www.videotoimagesequence.online",
-    "description": "Free browser-based tool to extract frames from MP4, MOV, WEBM videos as JPG/PNG image sequences. Processed locally in device memory, 100% private, batch processing, ZIP download, custom FPS.",
+    "description": "Free browser-based tool to extract frames from MP4, MOV, WEBM, and MKV videos as JPG/PNG image sequences. Processed locally in device memory, 100% private, batch processing, ZIP download, custom FPS.",
     "applicationCategory": "MultimediaApplication",
     "applicationSubCategory": "Video Converter",
     "operatingSystem": "All — Browser-based (Chrome, Firefox, Safari, Edge)",
@@ -51,7 +51,7 @@ const Home: React.FC = () => {
       "Custom FPS frame rate control (all, 1, 5, 10, 24, 30 FPS)",
       "ZIP download of all frames",
       "Batch processing of multiple videos",
-      "MP4, MOV, WEBM input support"
+      "MP4, MOV, WEBM, MKV input support"
     ],
     "speakable": {
       "@type": "SpeakableSpecification",
@@ -129,7 +129,7 @@ const Home: React.FC = () => {
       {
         "@type": "HowToStep",
         "name": "Load Your Video File",
-        "text": "Drag and drop your video file (MP4, MOV, or WEBM) into the browser-based upload zone.",
+        "text": "Drag and drop your video file (MP4, MOV, WEBM, or MKV) into the browser-based upload zone.",
         "url": "https://www.videotoimagesequence.online/#dropzone"
       },
       {
@@ -157,7 +157,7 @@ const Home: React.FC = () => {
       "width": 32,
       "height": 32
     },
-    "description": "Free online video frame extraction tool. Convert MP4, MOV, and WEBM videos to image sequences in your browser.",
+    "description": "Free online video frame extraction tool. Convert MP4, MOV, WEBM, and MKV videos to image sequences in your browser.",
     "sameAs": [
       "https://x.com/videotoimage"
     ]
