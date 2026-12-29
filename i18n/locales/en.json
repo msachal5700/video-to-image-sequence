@@ -115,6 +115,7 @@
   "home": {
     "title": "Video to Image Sequence Converter — Extract Frames Online, Free",
     "description": "Video to image sequence converter — extract frames from any video free in your browser. JPG/PNG/WebP stills, custom FPS, ZIP download. No upload, no signup.",
+    "ogDescription": "Free browser-based tool to extract frames from MP4, MOV, WEBM, and MKV videos. No upload, processed locally in device memory, 100% private.",
     "h1": "Video to Image Sequence Converter",
     "h1Sub": "Free — Extract Frames from Any Video",
     "hero": "Extract every frame from MP4, MOV, WEBM, and MKV videos as high-quality JPG, PNG, or WebP images. Choose exact timestamps, custom FPS (1–60), or batch extract thousands of frames for AI datasets. All processing runs locally in your browser — no upload, no account, no limits.",

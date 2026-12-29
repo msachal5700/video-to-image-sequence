@@ -161,6 +161,9 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     if (ogDescription) setMeta('meta[name="twitter:description"]', 'content', ogDescription);
     if (ogImage) setMeta('meta[name="twitter:image"]', 'content', ogImage);
     setMeta('meta[name="twitter:url"]', 'content', canonical);
+    // Twitter tags use name= (index.html + setMeta above). Drop any legacy
+    // property="twitter:..." copies so each tag exists exactly once.
+    document.head.querySelectorAll('meta[property^="twitter:"]').forEach(el => el.remove());
 
     // Set Article Date
     if (articleDate) {

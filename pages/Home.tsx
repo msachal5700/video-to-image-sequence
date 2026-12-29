@@ -208,7 +208,7 @@ const Home: React.FC = () => {
         description={t('home.description')}
         canonical={localizedUrl('/', pageLang)}
         ogTitle={t('home.title')}
-        ogDescription={t('home.description')}
+        ogDescription={t('home.ogDescription', { defaultValue: t('home.description') })}
         ogImage="https://www.videotoimagesequence.online/og-image.png"
         ogType="website"
         keywords={t('home.keywords')}
