@@ -471,7 +471,7 @@
       },
       {
         "title": "Images to Video Converter",
-        "desc": "Reverse workflow: stitch JPG/PNG/WebP sequences back into WebM video."
+        "desc": "Reverse workflow: stitch JPG/PNG/WebP sequences back into MP4 or WebM video."
       },
       {
         "title": "Freeform Image Crop",
