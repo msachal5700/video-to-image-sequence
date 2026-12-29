@@ -140,6 +140,46 @@
       "source": "/extract-frame-every-60-seconds",
       "destination": "/extract-frame-every-5-seconds",
       "permanent": true
+    },
+    {
+      "source": "/tools/images-to-video",
+      "destination": "/images-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/tools/video-contact-sheet-generator",
+      "destination": "/video-contact-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/tools/video-to-sprite-sheet",
+      "destination": "/video-to-sprite-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/tools/video-frame-extractor",
+      "destination": "/video-to-frames",
+      "permanent": true
+    },
+    {
+      "source": "/tools/video-to-gif",
+      "destination": "/video-to-gif",
+      "permanent": true
+    },
+    {
+      "source": "/tools/video-thumbnail-extractor",
+      "destination": "/video-thumbnail-maker",
+      "permanent": true
+    },
+    {
+      "source": "/tools/extract-frames-from-mp4",
+      "destination": "/mp4-to-jpg",
+      "permanent": true
+    },
+    {
+      "source": "/tools/extract-frames-from-webm",
+      "destination": "/webm-to-jpg",
+      "permanent": true
     }
   ],
   "cleanUrls": true,
